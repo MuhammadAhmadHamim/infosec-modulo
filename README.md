@@ -7,7 +7,7 @@
 ![Language](https://img.shields.io/badge/Language-Python_3-0b7285?style=for-the-badge&logo=python&logoColor=white&labelColor=0e1621)
 ![Focus](https://img.shields.io/badge/Focus-Ciphers_%26_Modular_Arithmetic-5b6b7d?style=for-the-badge&labelColor=0e1621)
 ![Semester](https://img.shields.io/badge/Semester-4-0b7285?style=for-the-badge&labelColor=0e1621)
-![Ciphers](https://img.shields.io/badge/Ciphers-5_Implemented-5b6b7d?style=for-the-badge&labelColor=0e1621)
+![Ciphers](https://img.shields.io/badge/Ciphers-6_Implemented-5b6b7d?style=for-the-badge&labelColor=0e1621)
 ![Status](https://img.shields.io/badge/Status-🔨_Actively_Growing-0b7285?style=for-the-badge&labelColor=0e1621)
 
 <br/><br/>
@@ -48,8 +48,11 @@ infosec-modulo/
 |       ├── keyword_cipher/
 |       |   └── keyword_cipher.py
 |       |
-|       └── vigenere/               
-|           └── vigenere.py
+|       ├── vigenere/               
+|       |   └── vigenere.py
+|       |
+|       └── rot13/               
+|           └── rot13.py
 |
 └── 🔀 transposition/
         └── transposition.py
@@ -73,6 +76,7 @@ Ciphers that replace each plaintext symbol with another symbol. The key decides 
 | **Monoalphabetic Substitution** | Monoalphabetic | A full permutation of the alphabet | Each letter maps to a unique letter; the key *is* the mapping |
 | **Keyword Cipher** | Monoalphabetic | A secret keyword | Build the cipher alphabet from the keyword's unique letters, then append the unused letters in order |
 | **Vigenère** | Polyalphabetic | A repeating keyword | Each keyword letter picks a different Caesar shift, flattening letter frequencies. Implemented two ways: a counter walking through the keyword, and the keyword extended to the message length |
+| **ROT13** | Monoalphabetic | None (shift fixed at 13) | Caesar with `k = 13`; applying it twice returns the original: `E(x) = (x + 13) mod 26` |
 
 > *The whole chapter is one escalating argument: fix the shift, scramble the alphabet, then change the shift every letter — each step exists because the one before it was easy to break.*
 
@@ -117,6 +121,7 @@ Ciphers that rearrange the positions of plaintext symbols without altering them.
 | **Constructed permutations** | Keyword cipher |
 | **Cyclic indexing** | Vigenère |
 | **Permutations** | transposition |
+| **Self-inverse functions** | ROT13 (`13 + 13 ≡ 0 mod 26`) |
 ---
 
 ## ◈ The Idea in Code
@@ -164,6 +169,7 @@ python substitution/monoalphabetic/monoalphabetic.py
 python substitution/keyword_cipher/keyword_cipher.py
 python substitution/vigenere/vigenere.py
 python transposition/transposition/transposition.py
+python substitution/rot13
 ```
 
 > **Requirement:** Python 3 &nbsp;|&nbsp; **Dependencies:** standard library only, unless a script's header says otherwise
